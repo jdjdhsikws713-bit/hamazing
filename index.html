@@ -1,0 +1,976 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="HAMAZING ONLINE — личный кабинет: статистика персонажа, навыки, транспорт и инвентарь.">
+<title>Мой аккаунт — HAMAZING ONLINE</title>
+<style>
+  :root{
+    --bg:#f1f2f6;
+    --panel:#ffffff;
+    --line:#e4e7ef;
+    --text:#1d2330;
+    --muted:#77809a;
+    --accent:#ff7a1a;
+    --accent-2:#eb3e2e;
+    --blue:#2f80ed;
+    --common:#7f8694;
+    --rare:#3b9bff;
+    --epic:#b65cff;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;background:var(--bg)}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Inter","Segoe UI",Roboto,Arial,sans-serif;
+    line-height:1.5;
+    min-height:100vh;
+    display:flex;flex-direction:column;
+  }
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer}
+  input{font:inherit}
+  [hidden]{display:none !important}
+
+  /* ===== шапка сайта ===== */
+  .kz-top{position:relative;z-index:40;width:100%;max-width:1210px;margin:16px auto 0;padding:0 20px;box-sizing:border-box;font-family:"Inter","Segoe UI",Roboto,Arial,sans-serif}
+  .kz-top *,.kz-top *:before,.kz-top *:after{box-sizing:border-box}
+  .kz-top [hidden]{display:none!important}
+  .kz-top--abs{position:absolute;left:0;right:0;top:20px;margin:0 auto;z-index:40;width:100%}
+  .kz-bar{display:flex;align-items:center;justify-content:space-between;gap:24px;height:64px;padding:0 22px 0 34px;border-radius:14px;background:linear-gradient(180deg,#a3141b 0%,#8c0b11 55%,#75070c 100%);box-shadow:0 8px 24px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.10);color:#fff}
+  .kz-nav{display:flex;align-items:center;gap:36px;min-width:0}
+  .kz-nav__a{position:relative;display:inline-flex;align-items:center;gap:7px;color:rgba(255,255,255,.86);text-decoration:none;font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;padding:8px 0;line-height:1;transition:color .2s ease}
+  .kz-nav__a:hover{color:#fff}
+  .kz-nav__chev{width:12px;height:12px;flex:none;opacity:.9}
+  .kz-nav__dot{position:absolute;top:-6px;right:-11px;width:6px;height:6px;border-radius:50%;background:#2f8cff;box-shadow:0 0 6px rgba(47,140,255,.9)}
+  .kz-user{position:relative;display:flex;align-items:center;height:100%;flex:none}
+  .kz-login{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 22px;border-radius:999px;background:#fff;color:#8a0a10;text-decoration:none;font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;transition:background .2s ease}
+  .kz-login:hover{background:#ffe9ea}
+  .kz-userbtn{display:flex;align-items:center;gap:14px;background:none;border:0;cursor:pointer;color:#fff;padding:6px 8px 6px 0;font:inherit;line-height:1}
+  .kz-userbtn__name{font-size:15px;font-weight:700;white-space:nowrap;max-width:190px;overflow:hidden;text-overflow:ellipsis}
+  .kz-userbtn__ava{width:36px;height:36px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#fff;background:radial-gradient(circle at 32% 28%,#ff8a8a,#c4141c 70%);box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+  .kz-userbtn__dots{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;transition:background .2s ease;color:rgba(255,255,255,.9)}
+  .kz-userbtn:hover .kz-userbtn__dots,.kz-userbtn[aria-expanded="true"] .kz-userbtn__dots{background:rgba(255,255,255,.14)}
+  .kz-userbtn__dots svg{width:18px;height:18px;display:block}
+  .kz-menu{position:absolute;top:calc(100% + 6px);right:0;min-width:252px;padding:10px 8px;border-radius:16px;background:#fff;color:#222;box-shadow:0 14px 38px rgba(0,0,0,.35);z-index:50}
+  .kz-menu:before{content:"";position:absolute;top:-6px;right:34px;width:14px;height:14px;background:#fff;transform:rotate(45deg);border-radius:2px}
+  .kz-menu__i{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;border:0;border-radius:10px;background:none;color:#222;text-decoration:none;font:inherit;font-size:15px;font-weight:500;line-height:1.2;text-align:left;cursor:pointer;white-space:nowrap}
+  .kz-menu__i:hover{background:#f2f2f2}
+  .kz-menu__i svg{width:20px;height:20px;flex:none}
+  .kz-menu__i--exit{color:#d92d2d}
+  @media (max-width:1000px){
+    .kz-nav{gap:22px}
+    .kz-nav__a{font-size:13px}
+  }
+  @media (max-width:900px){
+    .kz-top{margin-top:10px;padding:0 10px}
+    .kz-bar{padding:0 8px 0 18px;height:56px;gap:12px}
+    .kz-nav{gap:18px}
+    .kz-nav__a{font-size:12px;letter-spacing:.03em}
+    .kz-userbtn__name{display:none}
+    .kz-userbtn{gap:8px}
+    .kz-login{height:34px;padding:0 16px;font-size:12px}
+  }
+  @media (max-width:640px){
+    .kz-bar{height:auto;min-height:50px;padding:8px 8px 8px 14px;align-items:flex-start}
+    .kz-nav{flex-wrap:wrap;gap:8px 12px;flex:1 1 auto}
+    .kz-nav__a{font-size:11px;padding:4px 0}
+    .kz-nav__chev{width:10px;height:10px}
+    .kz-nav__dot{right:-7px;top:-5px;width:5px;height:5px}
+    .kz-user{margin-left:auto;height:auto;align-self:flex-start}
+    .kz-userbtn__ava{width:30px;height:30px;font-size:13px}
+  }
+
+  /* ===== выпадающие меню шапки ===== */
+  .kz-nav__item{position:relative;display:flex;align-items:center}
+  .kz-drop{display:none;position:absolute;top:calc(100% + 14px);left:50%;transform:translateX(-50%);min-width:224px;padding:12px 10px;border-radius:16px;background:#fff;box-shadow:0 18px 44px rgba(0,0,0,.28);z-index:60}
+  .kz-drop:before{content:"";position:absolute;top:-6px;left:50%;margin-left:-7px;width:14px;height:14px;background:#fff;transform:rotate(45deg);border-radius:2px}
+  .kz-drop__i{position:relative;display:flex;align-items:center;gap:14px;padding:10px 14px;border-radius:10px;color:#1f2430;font-size:15px;font-weight:500;letter-spacing:0;line-height:1.2;text-transform:none;text-decoration:none;white-space:nowrap}
+  .kz-drop__i:hover{background:#f2f3f7;color:#111}
+  .kz-drop__ico{width:28px;height:28px;flex:none;display:inline-flex;align-items:center;justify-content:center}
+  .kz-drop__ico svg{width:100%;height:100%;display:block}
+  .kz-drop__ico--wheel{position:relative;border-radius:50%;background:conic-gradient(#e53935 0 45deg,#ffb300 0 90deg,#fdd835 0 135deg,#7e57c2 0 180deg,#ec407a 0 225deg,#26a69a 0 270deg,#5c6bc0 0 315deg,#ef5350 0 360deg)}
+  .kz-drop__ico--wheel:after{content:"";position:absolute;inset:34%;border-radius:50%;background:#fff}
+  .kz-nav__item:hover .kz-drop,.kz-nav__item:focus-within .kz-drop,.kz-nav__item.is-open .kz-drop{display:block}
+  @media (max-width:640px){.kz-drop{min-width:196px;padding:8px 6px}.kz-drop__i{font-size:14px;padding:8px 10px;gap:10px}.kz-drop__ico{width:24px;height:24px}}
+
+  /* ===== выпадающее меню «Ресурсы» ===== */
+  .kz-drop:after{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+  .kz-drop--res{min-width:198px;padding:10px 8px;border-radius:18px}
+  .kz-drop--res .kz-drop__i{gap:11px;padding:8px 14px;font-size:15px}
+  .kz-drop--res .kz-drop__ico{width:22px;height:22px}
+
+  /* ===== кнопка «Донат» ===== */
+  .kz-nav__a--donat{
+    display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 24px;
+    border-radius:12px;border:0;font-family:inherit;cursor:pointer;
+    background:linear-gradient(180deg,#ff8a3d 0%,#ff5a1f 100%);
+    color:#fff;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+    box-shadow:0 8px 22px rgba(255,90,31,.38),inset 0 1px 0 rgba(255,255,255,.28);
+    transition:filter .2s ease,transform .2s ease,box-shadow .2s ease}
+  .kz-nav__a--donat:hover{color:#fff;filter:brightness(1.08);transform:translateY(-1px);
+    box-shadow:0 10px 26px rgba(255,90,31,.48),inset 0 1px 0 rgba(255,255,255,.32)}
+  .kz-nav__a--donat:active{transform:translateY(0)}
+  @media (max-width:900px){.kz-nav__a--donat{height:34px;padding:0 18px;font-size:12px}}
+
+  /* ===== верхняя красная зона ===== */
+  .acct-top{background:linear-gradient(180deg,#8a090e 0%,#a60d14 55%,#b81017 100%);padding-bottom:34px}
+  .acct-top .kz-top{margin-top:14px}
+  .acct-title{max-width:1210px;margin:28px auto 0;padding:0 34px;color:#fff;font-size:40px;line-height:1.1;font-weight:800;letter-spacing:-.01em}
+
+  /* ===== вкладки ===== */
+  .acct-tabsbar{background:#fff;border-bottom:1px solid var(--line)}
+  .acct-tabsbar__in{max-width:1210px;margin:0 auto;padding:0 34px;display:flex;gap:38px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+  .acct-tabsbar__in::-webkit-scrollbar{display:none}
+  .acct-tab{position:relative;border:0;background:none;padding:21px 0 19px;font-size:15px;font-weight:600;color:#3d4658;white-space:nowrap;transition:color .15s ease}
+  .acct-tab:hover{color:#111827}
+  .acct-tab.is-active{color:var(--blue)}
+  .acct-tab.is-active:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--blue)}
+
+  /* ===== контент ===== */
+  .acct-main{flex:1;width:100%;max-width:1210px;margin:0 auto;padding:34px 34px 56px;position:relative}
+  .muted{color:var(--muted);font-size:.9rem}
+
+  .acct-grid{display:grid;grid-template-columns:272px minmax(0,1fr);gap:36px;align-items:start}
+  @media(max-width:900px){.acct-grid{grid-template-columns:1fr}}
+
+  .acct-card{background:#fff;border-radius:18px;box-shadow:0 10px 34px rgba(21,30,60,.10);overflow:hidden}
+  .acct-card__portrait{height:310px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 32%,#ff6aa8 0%,#d0157f 55%,#7c0b55 100%);color:#fff;font-size:96px;font-weight:800;line-height:1;text-shadow:0 8px 26px rgba(0,0,0,.25)}
+  .acct-card__rows{padding:8px 22px 14px}
+  .acct-card__rows > div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .acct-card__rows > div:last-child{border-bottom:0}
+  .acct-card__rows dt{color:#2a3242}
+  .acct-card__rows dd{color:#6b7488;text-align:right}
+
+  .acct-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .acct-head__l{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .acct-head h2{font-size:24px;font-weight:800;letter-spacing:-.01em;margin-right:4px}
+  .sex{font-size:20px;font-weight:400;color:#77809a;vertical-align:2px}
+  .pill{display:inline-flex;align-items:center;height:26px;padding:0 12px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+  .pill--grad{background:linear-gradient(90deg,#7c5cff,#ff4d8d);color:#fff}
+  .pill--soft{background:#e6efff;color:#3b7be0}
+  .acct-head__status{display:flex;align-items:center;gap:8px;font-size:14px;color:#3f4a5c;white-space:nowrap}
+  .acct-head__status i{width:8px;height:8px;border-radius:50%;background:#ef4444}
+  .acct-head__status.is-online i{background:#22c55e}
+
+  .acct-sep{position:relative;text-align:center;margin:26px 0 14px;color:#6b7488;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+  .acct-sep span{position:relative;z-index:1;background:var(--bg);padding:0 16px}
+  .acct-sep:before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line)}
+  .acct-sep--wide{margin:38px 0 18px}
+
+  /* ===== основные показатели ===== */
+  .stat-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+  .stat-tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:2px;min-width:0}
+  .stat-tile__lbl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .stat-tile__val{font-size:22px;font-weight:800;letter-spacing:-.01em;color:#1d2330;line-height:1.2;overflow-wrap:anywhere}
+  .stat-tile__val--sm{font-size:18px}
+  .stat-tile__sub{font-size:12px;color:var(--muted)}
+  .stat-tile--money{background:linear-gradient(135deg,#fff7ee,#fff);border-color:#ffd9b8}
+  .stat-tile--money .stat-tile__val{color:#e2570f}
+  .stat-tile--alert{background:#fff4f3;border-color:#ffc9c4}
+  .stat-tile--alert .stat-tile__val{color:#d63a3a}
+  .stat-tile--alert .stat-tile__sub{color:#d63a3a;font-weight:600}
+  @media(max-width:700px){.stat-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+  /* ===== общая информация ===== */
+  .info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+  .info{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column;gap:2px;min-width:0}
+  .info__k{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .info__v{font-size:16px;font-weight:600;color:#1d2330;overflow-wrap:anywhere}
+  .info__v--none{color:var(--muted)}
+  @media(max-width:700px){.info-grid{grid-template-columns:1fr}}
+
+  /* ===== рабочие навыки ===== */
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+  .skill{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .skill__top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .skill__name{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+  .skill__lvl{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .skill__bar{height:6px;border-radius:999px;background:#eef0f6;margin:10px 0 6px;overflow:hidden}
+  .skill__bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+  .skill__xp{font-size:12px;color:var(--muted);text-align:right}
+
+  /* ===== навыки персонажа ===== */
+  .char-skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 34px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+  .cs{display:grid;grid-template-columns:150px minmax(0,1fr) 46px;align-items:center;gap:12px;padding:7px 0}
+  .cs__n{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#4b5563}
+  .cs__bar{height:5px;border-radius:999px;background:#eef0f6;overflow:hidden}
+  .cs__bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+  .cs__p{font-size:12px;color:var(--muted);text-align:right}
+  @media(max-width:700px){.char-skills{grid-template-columns:1fr;gap:0}.cs{grid-template-columns:120px minmax(0,1fr) 42px}}
+
+  /* ===== лицензии ===== */
+  .licenses{display:flex;flex-wrap:wrap;gap:10px}
+  .lic{width:46px;height:46px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#ffa04d,#ff7a1a);color:#fff;box-shadow:0 6px 16px rgba(255,122,26,.28)}
+  .lic svg{width:24px;height:24px}
+
+  /* ===== транспорт ===== */
+  .transport-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+  .slot{border:1px solid var(--line);border-radius:14px;background:#fff;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px;text-align:center;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .slot svg{width:24px;height:24px;color:#6b7488}
+  .slot--locked{background:#eef0f6;border-color:#e4e7ef;color:#8a93a6}
+  @media(max-width:700px){.transport-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+  /* ===== инвентарь ===== */
+  .inv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
+  .item{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:8px;position:relative;transition:box-shadow .2s ease,border-color .2s ease}
+  .item:hover{box-shadow:0 8px 22px rgba(21,30,60,.08)}
+  .item.rarity-common{--r:var(--common)}
+  .item.rarity-rare{--r:var(--rare)}
+  .item.rarity-epic{--r:var(--epic)}
+  .item{border-color:var(--r,var(--common))}
+  .item .badge{position:absolute;top:10px;right:10px;font-size:.62rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--r,var(--common));border:1px solid var(--r,var(--common));border-radius:999px;padding:2px 7px;background:#fff}
+  .item .ico{font-size:1.9rem;line-height:1;margin-top:6px}
+  .item .nm{font-size:.86rem;font-weight:600;line-height:1.25;min-height:2.1em;color:#1f2636}
+  .item .qty{font-size:.76rem;color:var(--muted)}
+  .rarity-rare .nm{color:#2072c9}
+  .rarity-epic .nm{color:#8f3fd6}
+
+  /* ===== блоки вкладок ===== */
+  .acct-block{background:#fff;border-radius:18px;box-shadow:0 10px 34px rgba(21,30,60,.08);padding:26px 28px}
+  .acct-block h2{font-size:1.2rem;margin-bottom:2px}
+  .acct-block > .muted{margin-bottom:18px}
+
+  /* ===== плеер ===== */
+  .player-now{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+  .disc{width:52px;height:52px;border-radius:50%;flex:none;background:conic-gradient(from 0deg,#cfd5e3,#f3f5fa,#c3cadb,#eef0f6,#cfd5e3);position:relative;box-shadow:inset 0 0 0 6px #fff}
+  .disc::after{content:"";position:absolute;inset:40%;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+  .disc.spin{animation:spin 4s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .now-title{font-weight:700;font-size:1rem;color:#1d2330}
+  .now-artist{color:var(--muted);font-size:.8rem}
+  .progress{border:1px solid var(--line);border-radius:10px;background:#f7f8fb;padding:10px 12px 6px;margin-bottom:12px}
+  input[type=range]{width:100%;accent-color:var(--accent)}
+  .times{display:flex;justify-content:space-between;font-size:.74rem;color:var(--muted);margin-top:2px}
+  .controls{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+  .ctl{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#f7f8fb;color:#1d2330;display:grid;place-items:center;font-size:1rem;transition:.15s}
+  .ctl:hover{border-color:var(--accent)}
+  .ctl.play{width:50px;height:50px;background:linear-gradient(135deg,var(--accent),var(--accent-2));border:0;color:#fff;font-size:1.1rem;box-shadow:0 8px 22px rgba(235,62,46,.32)}
+  .vol{display:flex;align-items:center;gap:8px;margin-left:auto;min-width:130px;color:#4b5563}
+  .vol input{width:90px}
+  .playlist{list-style:none;display:flex;flex-direction:column;gap:6px}
+  .playlist li{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;border:1px solid transparent;cursor:pointer;font-size:.9rem;color:#4b5563}
+  .playlist li:hover{background:#f3f5fa;color:#1d2330}
+  .playlist li.active{border-color:rgba(235,62,46,.4);background:rgba(235,62,46,.08);color:#1d2330}
+  .playlist .idx{width:20px;text-align:right;font-size:.76rem;color:var(--muted)}
+  .playlist .tr-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+  .playlist .eq{margin-left:auto;color:var(--accent-2);font-size:.76rem}
+  .playlist .tr-del{margin-left:4px;width:24px;height:24px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--muted);font-size:.72rem;line-height:1;flex:none}
+  .playlist .tr-del:hover{color:#fff;border-color:var(--accent-2);background:var(--accent-2)}
+  .playlist .tr-by{font-size:.76rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+  .playlist li.pl-empty{cursor:default;color:var(--muted);font-size:.88rem;padding:12px 4px;border:1px dashed var(--line);justify-content:center}
+  .playlist li.pl-empty:hover{background:transparent;color:var(--muted)}
+  .upload-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .upload-hint{margin-top:6px;font-size:.78rem}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:11px;padding:11px 18px;font-weight:700;font-size:.92rem;transition:.15s;color:#fff}
+  .btn.ghost{background:#f3f4f8;border:1px solid var(--line);color:#1d2330;padding:9px 15px;font-size:.88rem}
+  .btn.ghost:hover{border-color:var(--accent)}
+
+  /* ===== заглушки вкладок ===== */
+  .acct-stub{background:#fff;border-radius:18px;box-shadow:0 10px 34px rgba(21,30,60,.08);padding:64px 24px;text-align:center;color:var(--muted);font-size:1rem}
+  .acct-stub b{display:block;color:#1d2330;font-size:1.2rem;margin-bottom:6px}
+  .prizes-empty{padding:30px 12px;text-align:center;color:var(--muted);font-size:.92rem}
+
+  .foot{border-top:1px solid var(--line);background:#fff;padding:18px 20px;color:var(--muted);font-size:.8rem;text-align:center}
+
+  /* ===== всплывающее уведомление ===== */
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#1d2330;color:#fff;padding:12px 18px;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.25);font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:100;max-width:min(92vw,540px);text-align:center}
+  .toast.is-show{opacity:1;transform:translate(-50%,0)}
+
+  @media(max-width:700px){
+    .acct-title{font-size:28px;padding:0 20px;margin-top:20px}
+    .acct-tabsbar__in{padding:0 20px;gap:22px}
+    .acct-tab{font-size:14px;padding:16px 0 14px}
+    .acct-main{padding:22px 20px 40px}
+    .acct-block{padding:20px 18px}
+  }
+
+  /* ===== лидеры сервера ===== */
+  .leaders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .leader-board{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+  .leader-board h3{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  .leader-board ol{list-style:none;display:flex;flex-direction:column;gap:8px}
+  .leader{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:8px;font-size:14px}
+  .leader__rank{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;background:#eef0f6;color:#4b5563}
+  .leader--1 .leader__rank{background:linear-gradient(135deg,#ffb800,#ff8a00);color:#fff}
+  .leader--2 .leader__rank{background:linear-gradient(135deg,#c9d2e3,#9aa7bd);color:#fff}
+  .leader--3 .leader__rank{background:linear-gradient(135deg,#e8a66b,#c4783a);color:#fff}
+  .leader__name{font-weight:600;color:#1d2330;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .leader__val{font-weight:700;color:#1d2330;white-space:nowrap}
+  .leaders__note{margin-top:8px;font-size:12px;color:var(--muted);text-align:right}
+  @media(max-width:900px){.leaders{grid-template-columns:1fr}}
+</style>
+</head>
+<body id="top">
+
+<div class="acct-top">
+  <header class="kz-top">
+    <div class="kz-bar">
+      <nav class="kz-nav" aria-label="Навигация">
+        <a class="kz-nav__a" href="#" data-demo="Главная">Главная</a>
+        <a class="kz-nav__a" href="#" data-demo="Магазин">Магазин</a>
+        <a class="kz-nav__a" href="#" data-demo="Блог">Блог</a>
+        <button type="button" class="kz-nav__a kz-nav__a--donat" data-demo="Донат">Донат</button>
+        <div class="kz-nav__item kz-nav__item--res">
+          <a class="kz-nav__a" href="#" aria-haspopup="true" aria-expanded="false">Ресурсы<svg class="kz-nav__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></a>
+          <div class="kz-drop kz-drop--res" role="menu">
+            <a class="kz-drop__i" href="#" role="menuitem" data-demo="Помощь"><span class="kz-drop__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e0453a"/><path d="M8.9 9.4c.25-1.7 1.55-2.85 3.25-2.85 1.85 0 3.15 1.2 3.15 2.8 0 1.25-.7 1.95-1.65 2.55-.85.55-1.15.95-1.15 1.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="12.5" cy="16.9" r="1.25" fill="#fff"/></svg></span>Помощь</a>
+            <a class="kz-drop__i" href="#" role="menuitem" data-demo="Форум"><span class="kz-drop__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 4.2h10.6a2.6 2.6 0 0 1 2.6 2.6v5.6a2.6 2.6 0 0 1-2.6 2.6h-.5v2.6l-3.2-2.6H8.6A2.6 2.6 0 0 1 6 12.4V6.8a2.6 2.6 0 0 1 2.6-2.6z" fill="#7cc4f4"/><path d="M4.8 8.2h9.8a2.4 2.4 0 0 1 2.4 2.4v4.9a2.4 2.4 0 0 1-2.4 2.4H8.9l-3 2.4v-2.4h-1.1a2.4 2.4 0 0 1-2.4-2.4v-4.9a2.4 2.4 0 0 1 2.4-2.4z" fill="#3b9be6"/></svg></span>Форум</a>
+            <a class="kz-drop__i" href="#" role="menuitem" data-demo="Правила"><span class="kz-drop__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 2.6h7.4l4.6 4.6v13.1a1.7 1.7 0 0 1-1.7 1.7H6.2a1.7 1.7 0 0 1-1.7-1.7V4.3a1.7 1.7 0 0 1 1.7-1.7z" fill="#e0322d"/><path d="M13.6 2.6l4.6 4.6h-3.6a1 1 0 0 1-1-1z" fill="#f58b7a"/><path d="M7.4 10.4h7.2M7.4 13.2h7.2M7.4 16h4.8" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg></span>Правила</a>
+            <a class="kz-drop__i" href="#" role="menuitem" data-demo="Топы"><span class="kz-drop__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4h9v5.6a4.5 4.5 0 0 1-9 0z" fill="#f2bf3a"/><path d="M7.5 5.4H5.2a2.4 2.4 0 0 0 2.4 4.2M16.5 5.4h2.3a2.4 2.4 0 0 1-2.4 4.2" fill="none" stroke="#f2bf3a" stroke-width="1.7" stroke-linecap="round"/><path d="M12 14.2v2.9" stroke="#f2bf3a" stroke-width="1.8"/><path d="M8.2 20.2h7.6l-.7-2.1a1 1 0 0 0-.95-.7h-4.3a1 1 0 0 0-.95.7z" fill="#e0a92a"/></svg></span>Топы</a>
+            <a class="kz-drop__i" href="#" role="menuitem" data-demo="Турниры"><span class="kz-drop__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.2v17.6" stroke="#f06a78" stroke-width="2" stroke-linecap="round"/><path d="M7 4.6h11.2l-2.6 3.6 2.6 3.6H7z" fill="#ff6b81"/><path d="M7 4.6h11.2l-2.6 3.6H7z" fill="#f0526a"/></svg></span>Турниры</a>
+            <a class="kz-drop__i" href="#" role="menuitem" data-demo="Вики по игре"><span class="kz-drop__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.2c-1.7-1.3-4-2-7.3-2v13.6c3.3 0 5.6.7 7.3 2 1.7-1.3 4-2 7.3-2V4.2c-3.3 0-5.6.7-7.3 2z" fill="#57b865"/><path d="M12 6.2v13.6" stroke="#e9f6ea" stroke-width="1.4"/><path d="M6.3 7.6c1.3.1 2.4.4 3.4.9M6.3 10.3c1.3.1 2.4.4 3.4.9M6.3 13c1.3.1 2.4.4 3.4.9M17.7 7.6c-1.3.1-2.4.4-3.4.9M17.7 10.3c-1.3.1-2.4.4-3.4.9M17.7 13c-1.3.1-2.4.4-3.4.9" stroke="#a9dcaa" stroke-width="1.1" stroke-linecap="round" fill="none"/></svg></span>Вики по игре</a>
+          </div>
+        </div>
+        <div class="kz-nav__item">
+          <a class="kz-nav__a" href="#" aria-haspopup="true" aria-expanded="false">Мини-игры<i class="kz-nav__dot" aria-hidden="true"></i></a>
+          <div class="kz-drop" role="menu">
+            <a class="kz-drop__i" href="#" role="menuitem" data-demo="Мини-игра «Бесплатная»"><span class="kz-drop__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#141414"/><circle cx="12" cy="12" r="8" fill="none" stroke="#3c3c3c" stroke-width="1.6" stroke-dasharray="2.4 2.2"/><rect x="8.2" y="8.2" width="7.6" height="7.6" rx="1.8" fill="#fff"/><circle cx="12" cy="12" r="1.5" fill="#141414"/></svg></span>Бесплатная</a>
+            <a class="kz-drop__i" href="#" role="menuitem" data-demo="Мини-игра «Золотая»"><span class="kz-drop__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#f2c53d"/><circle cx="12" cy="12" r="8" fill="none" stroke="#fff3c4" stroke-width="1.6" stroke-dasharray="2.4 2.2"/><rect x="8.2" y="8.2" width="7.6" height="7.6" rx="1.8" fill="#fff"/><circle cx="12" cy="12" r="1.5" fill="#d9a520"/></svg></span>Золотая</a>
+            <a class="kz-drop__i" href="#" role="menuitem" data-demo="Мини-игра «Бриллиантовая»"><span class="kz-drop__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#2f7de1"/><path d="M12 5.5l4.6 6.5L12 18.5 7.4 12z" fill="#fff"/><path d="M12 5.5l-4.6 6.5H12z" fill="#cfe4ff"/></svg></span>Бриллиантовая</a>
+            <a class="kz-drop__i" href="#" role="menuitem" data-demo="Мини-игра «Коинфлип»"><span class="kz-drop__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffd23f"/><circle cx="12" cy="12" r="6.6" fill="#ffe680"/><circle cx="12" cy="12" r="2.4" fill="#f5b800"/></svg></span>Коинфлип</a>
+            <a class="kz-drop__i" href="#" role="menuitem" data-demo="Мини-игра «Колесо»"><span class="kz-drop__ico kz-drop__ico--wheel" aria-hidden="true"></span>Колесо</a>
+          </div>
+        </div>
+      </nav>
+      <div class="kz-user">
+        <button type="button" class="kz-userbtn" id="kzUserBtn" aria-haspopup="true" aria-expanded="false">
+          <span class="kz-userbtn__name" id="kzUserName">Tom_Kalimatov</span>
+          <span class="kz-userbtn__ava" id="kzUserAva" aria-hidden="true">T</span>
+          <span class="kz-userbtn__dots" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></span>
+        </button>
+        <div class="kz-menu" id="kzUserMenu" hidden>
+          <a class="kz-menu__i" href="#top" id="kzMenuCab"><svg viewBox="0 0 24 24" fill="none" stroke="#3d8bfd" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Личный кабинет</a>
+          <button type="button" class="kz-menu__i kz-menu__i--exit" data-demo="logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>Выйти из аккаунта</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <h1 class="acct-title">Мой аккаунт</h1>
+</div>
+
+<div class="acct-tabsbar" id="acctTabs">
+  <div class="acct-tabsbar__in" role="tablist" aria-label="Разделы личного кабинета">
+    <button type="button" class="acct-tab is-active" data-tab="character" role="tab" aria-selected="true">Персонаж</button>
+    <button type="button" class="acct-tab" data-tab="settings" role="tab" aria-selected="false">Настройки</button>
+    <button type="button" class="acct-tab" data-tab="music" role="tab" aria-selected="false">Аудиозаписи</button>
+    <button type="button" class="acct-tab" data-tab="cheats" role="tab" aria-selected="false">Чит-коды</button>
+    <button type="button" class="acct-tab" data-tab="complaints" role="tab" aria-selected="false">Жалобы</button>
+    <button type="button" class="acct-tab" data-tab="prizes" role="tab" aria-selected="false">Призы</button>
+  </div>
+</div>
+
+<main class="acct-main">
+
+  <!-- ПЕРСОНАЖ + СТАТИСТИКА КАК В ИГРЕ -->
+  <div class="acct-panel" id="tab-character" role="tabpanel">
+    <div class="acct-grid">
+      <aside class="acct-card" aria-label="Карточка игрока">
+        <div class="acct-card__portrait" id="avatar" aria-hidden="true">T</div>
+        <dl class="acct-card__rows">
+          <div><dt>Ник</dt><dd>Tom_Kalimatov</dd></div>
+          <div><dt>Аккаунт</dt><dd>#000010</dd></div>
+          <div><dt>Организация</dt><dd>Нет</dd></div>
+          <div><dt>Имущество</dt><dd>3 500 000 ₽</dd></div>
+          <div><dt>Сервер</dt><dd>HAMAZING ONLINE</dd></div>
+        </dl>
+      </aside>
+
+      <div class="acct-stats">
+        <div class="acct-head">
+          <div class="acct-head__l">
+            <h2>Tom_Kalimatov <span class="sex" title="Мужской персонаж" aria-label="Мужской персонаж">♂</span></h2>
+            <span class="pill pill--grad">Аккаунт #000010</span>
+            <span class="pill pill--soft">Без организации</span>
+          </div>
+          <div class="acct-head__status" id="userStatus"><i></i><span>Не в сети</span></div>
+        </div>
+
+        <div class="stat-tiles" aria-label="Основные показатели">
+          <div class="stat-tile stat-tile--money">
+            <span class="stat-tile__lbl">Наличные</span>
+            <span class="stat-tile__val">46 495 000 ₽</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile__lbl">Имущество</span>
+            <span class="stat-tile__val">3 500 000 ₽</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile__lbl">Семья</span>
+            <span class="stat-tile__val stat-tile__val--sm">Нет</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile__lbl">Телефон</span>
+            <span class="stat-tile__val stat-tile__val--sm">Есть</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile__lbl">Розыск</span>
+            <span class="stat-tile__val stat-tile__val--sm">Нет</span>
+            <span class="stat-tile__sub">Не в розыске</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile__lbl">Штрафы</span>
+            <span class="stat-tile__val stat-tile__val--sm">Нет</span>
+            <span class="stat-tile__sub">У Вас нет штрафов</span>
+          </div>
+        </div>
+
+        <div class="acct-sep"><span>Лидеры сервера · топ-3</span></div>
+        <div class="leaders" id="leaders">
+          <section class="leader-board">
+            <h3>По деньгам</h3>
+            <ol>
+              <li class="leader leader--1"><span class="leader__rank">1</span><span class="leader__name">Nikolai_Hooliwud</span><span class="leader__val">1 000 000 000 ₽</span></li>
+              <li class="leader leader--2"><span class="leader__rank">2</span><span class="leader__name">Stas_Hollywood</span><span class="leader__val">958 483 000 ₽</span></li>
+              <li class="leader leader--3"><span class="leader__rank">3</span><span class="leader__name">gs377253</span><span class="leader__val">913 479 918 ₽</span></li>
+            </ol>
+          </section>
+          <section class="leader-board">
+            <h3>По имуществу</h3>
+            <ol>
+              <li class="leader leader--1"><span class="leader__rank">1</span><span class="leader__name">Landon_Hollywood</span><span class="leader__val">40 000 000 ₽</span></li>
+              <li class="leader leader--2"><span class="leader__rank">2</span><span class="leader__name">Stas_Hollywood</span><span class="leader__val">40 000 000 ₽</span></li>
+              <li class="leader leader--3"><span class="leader__rank">3</span><span class="leader__name">Nikolay_Hollywood</span><span class="leader__val">21 500 000 ₽</span></li>
+            </ol>
+          </section>
+          <section class="leader-board">
+            <h3>По транспорту</h3>
+            <ol>
+              <li class="leader leader--1"><span class="leader__rank">1</span><span class="leader__name">Landon_Hollywood</span><span class="leader__val">40 000 000 ₽</span></li>
+              <li class="leader leader--2"><span class="leader__rank">2</span><span class="leader__name">Stas_Hollywood</span><span class="leader__val">40 000 000 ₽</span></li>
+              <li class="leader leader--3"><span class="leader__rank">3</span><span class="leader__name">Nikolay_Hollywood</span><span class="leader__val">12 000 000 ₽</span></li>
+            </ol>
+          </section>
+        </div>
+        <p class="leaders__note">Живые данные базы сервера HAMAZING на 01.01.2027, 22:30 МСК</p>
+
+        <div class="acct-sep"><span>Общая информация</span></div>
+        <div class="info-grid">
+          <div class="info"><span class="info__k">Военный билет</span><span class="info__v">Отсутствует</span></div>
+          <div class="info"><span class="info__k">Организация</span><span class="info__v">Нет</span></div>
+          <div class="info"><span class="info__k">Законопослушность</span><span class="info__v">0</span></div>
+          <div class="info"><span class="info__k">Звание</span><span class="info__v info__v--none">—</span></div>
+          <div class="info"><span class="info__k">Судимости</span><span class="info__v info__v--none">—</span></div>
+          <div class="info"><span class="info__k">Выговоры</span><span class="info__v">Отсутствуют</span></div>
+          <div class="info"><span class="info__k">Наркозависимость</span><span class="info__v">Отсутствует</span></div>
+          <div class="info"><span class="info__k">Работа</span><span class="info__v">Безработный</span></div>
+          <div class="info"><span class="info__k">Проживание</span><span class="info__v">Дом · 3 500 000 ₽</span></div>
+          <div class="info"><span class="info__k">HAMAZING LITE</span><span class="info__v">Нет</span></div>
+          <div class="info"><span class="info__k">Бизнес</span><span class="info__v">Нет</span></div>
+          <div class="info"><span class="info__k">Компания</span><span class="info__v info__v--none">—</span></div>
+        </div>
+
+        <div class="acct-sep"><span>Рабочие навыки</span></div>
+        <div class="skills-grid">
+          <div class="skill">
+            <div class="skill__top"><span class="skill__name">Рудокоп</span><span class="skill__lvl">Уровень 1</span></div>
+            <div class="skill__bar" role="progressbar" aria-label="Рудокоп: опыт 0 из 200" aria-valuemin="0" aria-valuemax="200" aria-valuenow="0"><i style="width:0%"></i></div>
+            <div class="skill__xp">0 / 200</div>
+          </div>
+          <div class="skill">
+            <div class="skill__top"><span class="skill__name">Лесоруб</span><span class="skill__lvl">Уровень 1</span></div>
+            <div class="skill__bar" role="progressbar" aria-label="Лесоруб: опыт 0 из 20" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0"><i style="width:0%"></i></div>
+            <div class="skill__xp">0 / 20</div>
+          </div>
+          <div class="skill">
+            <div class="skill__top"><span class="skill__name">Фермер</span><span class="skill__lvl">Уровень 0</span></div>
+            <div class="skill__bar" aria-hidden="true"><i style="width:0%"></i></div>
+            <div class="skill__xp">0 / 0</div>
+          </div>
+          <div class="skill">
+            <div class="skill__top"><span class="skill__name">Дайвер</span><span class="skill__lvl">Уровень 0</span></div>
+            <div class="skill__bar" aria-hidden="true"><i style="width:0%"></i></div>
+            <div class="skill__xp">0 / 0</div>
+          </div>
+          <div class="skill">
+            <div class="skill__top"><span class="skill__name">Водитель автобуса</span><span class="skill__lvl">Уровень 1</span></div>
+            <div class="skill__bar" role="progressbar" aria-label="Водитель автобуса: опыт 0 из 20" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0"><i style="width:0%"></i></div>
+            <div class="skill__xp">0 / 20</div>
+          </div>
+        </div>
+
+        <div class="acct-sep"><span>Навыки персонажа</span></div>
+        <div class="char-skills">
+          <div class="cs"><span class="cs__n">Пистолеты</span><div class="cs__bar" aria-hidden="true"><i style="width:0%"></i></div><span class="cs__p">0 %</span></div>
+          <div class="cs"><span class="cs__n">Дробовики</span><div class="cs__bar" aria-hidden="true"><i style="width:0%"></i></div><span class="cs__p">0 %</span></div>
+          <div class="cs"><span class="cs__n">АКС-74У</span><div class="cs__bar" aria-hidden="true"><i style="width:0%"></i></div><span class="cs__p">0 %</span></div>
+          <div class="cs"><span class="cs__n">АК-47</span><div class="cs__bar" aria-hidden="true"><i style="width:0%"></i></div><span class="cs__p">0 %</span></div>
+          <div class="cs"><span class="cs__n">АК-105М</span><div class="cs__bar" aria-hidden="true"><i style="width:0%"></i></div><span class="cs__p">0 %</span></div>
+          <div class="cs"><span class="cs__n">Бокс</span><div class="cs__bar" aria-hidden="true"><i style="width:0%"></i></div><span class="cs__p">0 %</span></div>
+          <div class="cs"><span class="cs__n">Кунг-фу</span><div class="cs__bar" aria-hidden="true"><i style="width:0%"></i></div><span class="cs__p">0 %</span></div>
+          <div class="cs"><span class="cs__n">Кик-боксинг</span><div class="cs__bar" aria-hidden="true"><i style="width:0%"></i></div><span class="cs__p">0 %</span></div>
+          <div class="cs"><span class="cs__n">Борьба в партере</span><div class="cs__bar" aria-hidden="true"><i style="width:0%"></i></div><span class="cs__p">0 %</span></div>
+          <div class="cs"><span class="cs__n">Удар с локтя</span><div class="cs__bar" aria-hidden="true"><i style="width:0%"></i></div><span class="cs__p">0 %</span></div>
+        </div>
+
+        <div class="acct-sep"><span>Лицензии</span></div>
+        <div class="licenses" aria-label="Лицензии персонажа">
+          <span class="lic" title="Автотранспорт" role="img" aria-label="Лицензия: автотранспорт"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l2-5.5A2 2 0 0 1 6.9 6h10.2a2 2 0 0 1 1.9 1.5L21 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H7v1a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-4z"/><circle cx="7.5" cy="16" r="1.4" fill="currentColor"/><circle cx="16.5" cy="16" r="1.4" fill="currentColor"/></svg></span>
+          <span class="lic" title="Мототранспорт" role="img" aria-label="Лицензия: мототранспорт"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="16" r="3"/><circle cx="18.5" cy="16" r="3"/><path d="M5.5 16h4l3-6h4l2 6M12.5 10l-2-3H8M16 10l2.5 6"/></svg></span>
+          <span class="lic" title="Грузовой транспорт" role="img" aria-label="Лицензия: грузовой транспорт"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v11H2zM14 9h4l3 4v4h-7z"/><circle cx="6" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></svg></span>
+          <span class="lic" title="Пассажирский транспорт" role="img" aria-label="Лицензия: пассажирский транспорт"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M3 11h18M7 17v2M17 17v2"/><circle cx="7.5" cy="14" r="1" fill="currentColor"/><circle cx="16.5" cy="14" r="1" fill="currentColor"/></svg></span>
+          <span class="lic" title="Авиатранспорт" role="img" aria-label="Лицензия: авиатранспорт"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 15.5l-8.5-4.6V4.2a1.3 1.3 0 0 0-2.6 0v6.7L2 14.5v2.1l8.4-2.2v4.1l-2.4 1.7v1.6l3.7-1 3.7 1v-1.6l-2.4-1.7v-4.1l8.5 4.3z"/></svg></span>
+          <span class="lic" title="Сделки" role="img" aria-label="Лицензия: сделки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12.5l4.2-4.2 3.6 3.1 3.4-3.4 4.6 4.6-5.4 5.2-2.2-1.3-2 2z"/><path d="M9.8 11.4l2.1 1.9M12.6 13.6l1.6 1.4"/></svg></span>
+          <span class="lic" title="Оружие" role="img" aria-label="Лицензия: оружие"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h15v3.2h-4.2l-1 3H9.8l-1-3H3zM6 11.2v3.9h3.2"/></svg></span>
+        </div>
+
+        <div class="acct-sep"><span>Транспорт</span></div>
+        <div class="transport-grid" aria-label="Слоты транспорта">
+          <div class="slot slot--free"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l2-5.5A2 2 0 0 1 6.9 6h10.2a2 2 0 0 1 1.9 1.5L21 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H7v1a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-4z"/></svg><span>Свободный слот</span></div>
+          <div class="slot slot--free"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l2-5.5A2 2 0 0 1 6.9 6h10.2a2 2 0 0 1 1.9 1.5L21 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H7v1a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-4z"/></svg><span>Свободный слот</span></div>
+          <div class="slot slot--locked">Недоступен</div>
+          <div class="slot slot--locked">Недоступен</div>
+          <div class="slot slot--locked">Недоступен</div>
+          <div class="slot slot--locked">Недоступен</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acct-sep acct-sep--wide"><span>Инвентарь</span></div>
+    <div class="inv-grid" id="invGrid" aria-label="Инвентарь персонажа">
+      <article class="item rarity-common">
+        <span class="badge">Обычное</span>
+        <span class="ico" aria-hidden="true">🥤</span>
+        <div class="nm">Энергетик</div>
+        <div class="qty">3 шт.</div>
+      </article>
+      <article class="item rarity-common">
+        <span class="badge">Обычное</span>
+        <span class="ico" aria-hidden="true">🌭</span>
+        <div class="nm">Хот-дог</div>
+        <div class="qty">3 шт.</div>
+      </article>
+      <article class="item rarity-rare">
+        <span class="badge">Редкое</span>
+        <span class="ico" aria-hidden="true">⛑️</span>
+        <div class="nm">Аптечка</div>
+        <div class="qty">2 шт.</div>
+      </article>
+      <article class="item rarity-rare">
+        <span class="badge">Редкое</span>
+        <span class="ico" aria-hidden="true">🎧</span>
+        <div class="nm">Наушники</div>
+        <div class="qty">2 шт.</div>
+      </article>
+      <article class="item rarity-rare">
+        <span class="badge">Редкое</span>
+        <span class="ico" aria-hidden="true">🎧</span>
+        <div class="nm">Наушники</div>
+        <div class="qty">2 шт.</div>
+      </article>
+      <article class="item rarity-epic">
+        <span class="badge">Эпическое</span>
+        <span class="ico" aria-hidden="true">💻</span>
+        <div class="nm">Ноутбук</div>
+        <div class="qty">1 шт.</div>
+      </article>
+      <article class="item rarity-epic">
+        <span class="badge">Эпическое</span>
+        <span class="ico" aria-hidden="true">💻</span>
+        <div class="nm">Ноутбук</div>
+        <div class="qty">1 шт.</div>
+      </article>
+      <article class="item rarity-common">
+        <span class="badge">Обычное</span>
+        <span class="ico" aria-hidden="true">😷</span>
+        <div class="nm">Маска</div>
+        <div class="qty">1 шт.</div>
+      </article>
+    </div>
+  </div>
+
+  <!-- НАСТРОЙКИ -->
+  <div class="acct-panel" id="tab-settings" role="tabpanel" hidden>
+    <div class="acct-stub"><b>Настройки</b>Раздел в разработке</div>
+  </div>
+
+  <!-- АУДИОЗАПИСИ -->
+  <div class="acct-panel" id="tab-music" role="tabpanel" hidden>
+    <section class="acct-block">
+      <h2>Аудиозаписи</h2>
+      <p class="muted">Треки, которые вы добавили в этом браузере</p>
+
+      <div class="player-now">
+        <div class="disc" id="disc" aria-hidden="true"></div>
+        <div>
+          <div class="now-title" id="nowTitle">Трек не выбран</div>
+          <div class="now-artist" id="nowArtist">—</div>
+        </div>
+      </div>
+
+      <div class="progress">
+        <input type="range" id="seek" min="0" max="100" value="0" step="0.1" aria-label="Позиция трека">
+        <div class="times"><span id="curTime">0:00</span><span id="durTime">0:00</span></div>
+      </div>
+
+      <div class="controls">
+        <button type="button" class="ctl" id="prevBtn" title="Предыдущий" aria-label="Предыдущий трек">⏮</button>
+        <button type="button" class="ctl play" id="playBtn" title="Играть / Пауза" aria-label="Играть или пауза">▶</button>
+        <button type="button" class="ctl" id="nextBtn" title="Следующий" aria-label="Следующий трек">⏭</button>
+        <div class="vol">🔊 <input type="range" id="vol" min="0" max="100" value="70" aria-label="Громкость"></div>
+      </div>
+
+      <ul class="playlist" id="playlist"></ul>
+
+      <div class="upload-row">
+        <button type="button" class="btn ghost" id="addMusicBtn">＋ Добавить музыку</button>
+        <input type="file" id="musicFile" accept="audio/mpeg,.mp3" multiple hidden aria-label="Файлы mp3 для плейлиста">
+        <span class="muted" id="uploadStatus"></span>
+      </div>
+      <div class="upload-hint muted">Файлы mp3 добавляются только в этой вкладке браузера и никуда не отправляются; после перезагрузки страницы список очистится.</div>
+    </section>
+  </div>
+
+  <!-- ЧИТ-КОДЫ -->
+  <div class="acct-panel" id="tab-cheats" role="tabpanel" hidden>
+    <div class="acct-stub"><b>Чит-коды</b>Раздел в разработке</div>
+  </div>
+
+  <!-- ЖАЛОБЫ -->
+  <div class="acct-panel" id="tab-complaints" role="tabpanel" hidden>
+    <div class="acct-stub"><b>Жалобы</b>Раздел в разработке</div>
+  </div>
+
+  <!-- ПРИЗЫ -->
+  <div class="acct-panel" id="tab-prizes" role="tabpanel" hidden>
+    <section class="acct-block">
+      <h2>Призы</h2>
+      <p class="muted">Ваши выигрыши в рулетках</p>
+      <div class="prizes-empty">Призов пока нет. Выигрыши в рулетках и мини-играх проекта будут появляться здесь.</div>
+    </section>
+  </div>
+
+</main>
+
+<footer class="foot">HAMAZING ONLINE — личный кабинет · данные игрока Tom_Kalimatov из базы сервера на 01.01.2027 · лидеры обновлены 01.01.2027 22:30 МСК</footer>
+
+<audio id="player" preload="metadata"></audio>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ====================== УВЕДОМЛЕНИЕ ====================== */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(text){
+    toastEl.textContent = text;
+    toastEl.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('is-show'); }, 2800);
+  }
+
+  /* ====================== ВКЛАДКИ ====================== */
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.acct-tab'));
+  var tabPanels = {};
+  Array.prototype.slice.call(document.querySelectorAll('.acct-panel')).forEach(function(p){
+    tabPanels[p.id] = p;
+  });
+  function showTab(name){
+    tabBtns.forEach(function(b){
+      var on = b.getAttribute('data-tab') === name;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    Object.keys(tabPanels).forEach(function(id){
+      tabPanels[id].hidden = (id !== 'tab-' + name);
+    });
+  }
+  tabBtns.forEach(function(b){
+    b.addEventListener('click', function(){ showTab(b.getAttribute('data-tab')); });
+    b.addEventListener('keydown', function(e){
+      if(e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var i = tabBtns.indexOf(b);
+      var next = tabBtns[(i + (e.key === 'ArrowRight' ? 1 : tabBtns.length - 1)) % tabBtns.length];
+      next.focus();
+      showTab(next.getAttribute('data-tab'));
+    });
+  });
+
+  /* ====================== МЕНЮ ПОЛЬЗОВАТЕЛЯ ====================== */
+  var userBtn = document.getElementById('kzUserBtn');
+  var userMenu = document.getElementById('kzUserMenu');
+  function closeUserMenu(){
+    if(userMenu && !userMenu.hidden){ userMenu.hidden = true; userBtn.setAttribute('aria-expanded', 'false'); }
+  }
+  if(userBtn && userMenu){
+    userBtn.addEventListener('click', function(e){
+      e.stopPropagation();
+      var open = userMenu.hidden;
+      userMenu.hidden = !open;
+      userBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('click', function(e){
+      if(!userMenu.hidden && !userMenu.contains(e.target) && !userBtn.contains(e.target)) closeUserMenu();
+    });
+  }
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeUserMenu(); });
+
+  /* ====================== ВЫПАДАЮЩИЕ МЕНЮ ШАПКИ ====================== */
+  var navItems = Array.prototype.slice.call(document.querySelectorAll('.kz-nav__item'));
+  function closeNavItems(){
+    navItems.forEach(function(i){
+      i.classList.remove('is-open');
+      var a = i.querySelector('.kz-nav__a');
+      if(a) a.setAttribute('aria-expanded', 'false');
+    });
+  }
+  navItems.forEach(function(item){
+    var link = item.querySelector('.kz-nav__a');
+    if(!link) return;
+    link.addEventListener('click', function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      var willOpen = !item.classList.contains('is-open');
+      closeNavItems();
+      if(willOpen){ item.classList.add('is-open'); link.setAttribute('aria-expanded', 'true'); }
+    });
+  });
+  document.addEventListener('click', function(e){
+    navItems.forEach(function(i){
+      if(!i.contains(e.target)){
+        i.classList.remove('is-open');
+        var a = i.querySelector('.kz-nav__a');
+        if(a) a.setAttribute('aria-expanded', 'false');
+      }
+    });
+  });
+
+  /* ====================== ССЫЛКИ-ЗАГЛУШКИ РАЗДЕЛОВ ====================== */
+  Array.prototype.slice.call(document.querySelectorAll('[data-demo]')).forEach(function(el){
+    el.addEventListener('click', function(e){
+      e.preventDefault();
+      var name = el.getAttribute('data-demo') || 'Раздел';
+      if(name === 'logout'){
+        toast('Это локальная страница личного кабинета — вход и выход не требуются.');
+        return;
+      }
+      toast('«' + name + '» — раздел основного сайта. В этой одиночной странице открыт только личный кабинет.');
+    });
+  });
+
+  /* ====================== ПЛЕЕР (ЛОКАЛЬНЫЕ MP3) ====================== */
+  var player = document.getElementById('player');
+  var playBtn = document.getElementById('playBtn');
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var seek = document.getElementById('seek');
+  var curTime = document.getElementById('curTime');
+  var durTime = document.getElementById('durTime');
+  var vol = document.getElementById('vol');
+  var nowTitle = document.getElementById('nowTitle');
+  var nowArtist = document.getElementById('nowArtist');
+  var disc = document.getElementById('disc');
+  var playlistEl = document.getElementById('playlist');
+  var addMusicBtn = document.getElementById('addMusicBtn');
+  var musicFile = document.getElementById('musicFile');
+  var uploadStatus = document.getElementById('uploadStatus');
+
+  var tracks = [];
+  var current = 0;
+  var nextId = 1;
+
+  function fmt(t){
+    if(!isFinite(t) || t < 0) t = 0;
+    var m = Math.floor(t / 60), s = Math.floor(t % 60);
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  function renderPlaylist(){
+    playlistEl.innerHTML = '';
+    if(!tracks.length){
+      var empty = document.createElement('li');
+      empty.className = 'pl-empty';
+      empty.textContent = 'Треков пока нет — добавьте первый';
+      playlistEl.appendChild(empty);
+      return;
+    }
+    tracks.forEach(function(tr, i){
+      var li = document.createElement('li');
+      li.className = (i === current ? 'active' : '');
+
+      var idx = document.createElement('span');
+      idx.className = 'idx';
+      idx.textContent = i + 1;
+      li.appendChild(idx);
+
+      var nm = document.createElement('span');
+      nm.className = 'tr-name';
+      nm.textContent = tr.title;
+      li.appendChild(nm);
+
+      var by = document.createElement('span');
+      by.className = 'tr-by';
+      by.textContent = tr.artist;
+      li.appendChild(by);
+
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'tr-del';
+      del.title = 'Убрать трек';
+      del.setAttribute('aria-label', 'Убрать трек ' + tr.title);
+      del.textContent = '✕';
+      del.addEventListener('click', function(e){
+        e.stopPropagation();
+        removeTrack(tr.id);
+      });
+      li.appendChild(del);
+
+      if(i === current){
+        var eq = document.createElement('span');
+        eq.className = 'eq';
+        eq.textContent = '●';
+        li.appendChild(eq);
+      }
+
+      li.addEventListener('click', function(){ selectTrack(i, true); });
+      playlistEl.appendChild(li);
+    });
+  }
+
+  function syncEmptyState(){
+    if(tracks.length) return;
+    current = 0;
+    player.pause();
+    player.removeAttribute('src');
+    player.load();
+    nowTitle.textContent = 'Треков пока нет';
+    nowArtist.textContent = 'Добавьте mp3-файл кнопкой ниже';
+    curTime.textContent = '0:00';
+    durTime.textContent = '0:00';
+    seek.max = 100;
+    seek.value = 0;
+    playBtn.textContent = '▶';
+    disc.classList.remove('spin');
+  }
+
+  function selectTrack(i, play){
+    if(!tracks.length) return;
+    current = (i + tracks.length) % tracks.length;
+    var tr = tracks[current];
+    player.src = tr.src;
+    nowTitle.textContent = tr.title;
+    nowArtist.textContent = tr.artist;
+    curTime.textContent = '0:00';
+    durTime.textContent = '0:00';
+    seek.max = 100;
+    seek.value = 0;
+    renderPlaylist();
+    if(play){ player.play().catch(function(){}); }
+  }
+
+  function removeTrack(id){
+    var idx = -1;
+    for(var i = 0; i < tracks.length; i++){
+      if(tracks[i].id === id){ idx = i; break; }
+    }
+    if(idx < 0) return;
+    var wasCurrent = (idx === current);
+    var tr = tracks[idx];
+    if(wasCurrent){
+      player.pause();
+      player.removeAttribute('src');
+      player.load();
+    }
+    tracks.splice(idx, 1);
+    try { URL.revokeObjectURL(tr.src); } catch(e){}
+    if(!tracks.length){
+      syncEmptyState();
+      renderPlaylist();
+      return;
+    }
+    if(idx < current) current--;
+    if(wasCurrent){
+      current = Math.min(current, tracks.length - 1);
+      selectTrack(current, false);
+      return;
+    }
+    renderPlaylist();
+  }
+
+  playBtn.addEventListener('click', function(){
+    if(!tracks.length){ toast('Сначала добавьте mp3-файл кнопкой «Добавить музыку».'); return; }
+    if(player.paused){
+      if(!player.getAttribute('src')) selectTrack(current, false);
+      player.play().catch(function(){});
+    } else {
+      player.pause();
+    }
+  });
+  prevBtn.addEventListener('click', function(){
+    if(!tracks.length){ toast('Треков пока нет — добавьте mp3-файл.'); return; }
+    selectTrack(current - 1, true);
+  });
+  nextBtn.addEventListener('click', function(){
+    if(!tracks.length){ toast('Треков пока нет — добавьте mp3-файл.'); return; }
+    selectTrack(current + 1, true);
+  });
+
+  player.addEventListener('play', function(){
+    playBtn.textContent = '⏸';
+    disc.classList.add('spin');
+  });
+  player.addEventListener('pause', function(){
+    playBtn.textContent = '▶';
+    disc.classList.remove('spin');
+  });
+  player.addEventListener('ended', function(){
+    selectTrack(current + 1, true);
+  });
+  player.addEventListener('loadedmetadata', function(){
+    durTime.textContent = fmt(player.duration);
+    seek.max = Math.max(1, player.duration);
+  });
+  player.addEventListener('timeupdate', function(){
+    if(!player.seeking) seek.value = player.currentTime;
+    curTime.textContent = fmt(player.currentTime);
+  });
+  player.addEventListener('error', function(){
+    if(player.getAttribute('src')) uploadStatus.textContent = 'Не удалось воспроизвести файл — возможно, он повреждён или не является mp3.';
+  });
+  seek.addEventListener('input', function(){
+    if(!tracks.length) return;
+    player.currentTime = parseFloat(seek.value) || 0;
+  });
+  vol.addEventListener('input', function(){
+    player.volume = (parseInt(vol.value, 10) || 0) / 100;
+  });
+  player.volume = (parseInt(vol.value, 10) || 0) / 100;
+
+  function addFiles(list){
+    var files = Array.prototype.slice.call(list || []);
+    if(!files.length) return;
+    var hadTracks = tracks.length > 0;
+    var added = 0, skipped = 0;
+    files.forEach(function(file){
+      var isMp3 = /\.mp3$/i.test(file.name) || file.type === 'audio/mpeg' || file.type === 'audio/mp3';
+      if(!isMp3){ skipped++; return; }
+      tracks.push({
+        id: nextId++,
+        title: file.name.replace(/\.mp3$/i, ''),
+        artist: 'Ваш файл · ' + (file.size / 1048576).toFixed(1) + ' МБ',
+        src: URL.createObjectURL(file)
+      });
+      added++;
+    });
+    uploadStatus.textContent = 'Добавлено: ' + added + (skipped ? ' · пропущено (не mp3): ' + skipped : '');
+    if(added){
+      renderPlaylist();
+      if(!hadTracks) selectTrack(0, false);
+    }
+    musicFile.value = '';
+  }
+
+  addMusicBtn.addEventListener('click', function(){ musicFile.click(); });
+  musicFile.addEventListener('change', function(){ addFiles(musicFile.files); });
+
+  renderPlaylist();
+  syncEmptyState();
+})();
+</script>
+</body>
+</html>
