@@ -265,7 +265,7 @@
   .playlist li.pl-empty:hover{background:transparent;color:var(--muted)}
   .upload-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}
   .upload-hint{margin-top:6px;font-size:.78rem}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:11px;padding:11px 18px;font-weight:700;font-size:.92rem;transition:.15s;color:#fff}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:11px;padding:11px 18px;font-weight:700;font-size:.92rem;transition:.15s;color:#fff;text-decoration:none}
   .btn.ghost{background:#f3f4f8;border:1px solid var(--line);color:#1d2330;padding:9px 15px;font-size:.88rem}
   .btn.ghost:hover{border-color:var(--accent)}
 
@@ -503,7 +503,7 @@
   <div class="acct-panel" id="tab-music" role="tabpanel" hidden>
     <section class="acct-block">
       <h2>Аудиозаписи</h2>
-      <div class="audio-note">Треки, добавленные в этом браузере, остаются после перезагрузки страницы. Чтобы трек появился в игре, загрузите его на сайте HAMAZING — он попадёт в игровой аудиокаталог.</div>
+      <div class="audio-note">Чтобы трек появился в игре, загрузите его на сайте HAMAZING: <a href="http://wh36891.web1.maze-tech.ru/account.html" target="_blank" rel="noopener">личный кабинет → «Аудиозаписи» → «＋ Добавить музыку»</a>. mp3 до 20 МБ, до 15 треков на игровой ник; ник на сайте должен совпадать с игровым. Трек попадёт в игру в течение 3 минут. Треки, добавленные в этом браузере, остаются только в нём и в игру не отправляются.</div>
       <p class="muted">Треки, которые вы добавили в этом браузере</p>
 
       <div class="player-now">
@@ -529,11 +529,12 @@
       <ul class="playlist" id="playlist"></ul>
 
       <div class="upload-row">
-        <button type="button" class="btn ghost" id="addMusicBtn">＋ Добавить музыку</button>
+        <a class="btn ghost" id="uploadSiteBtn" href="http://wh36891.web1.maze-tech.ru/account.html" target="_blank" rel="noopener">＋ Загрузить музыку в игру</a>
+        <button type="button" class="btn ghost" id="addMusicBtn">Добавить mp3 для прослушивания здесь</button>
         <input type="file" id="musicFile" accept="audio/mpeg,.mp3" multiple hidden aria-label="Файлы mp3 для плейлиста">
         <span class="muted" id="uploadStatus"></span>
       </div>
-      <div class="upload-hint muted">Файлы mp3 хранятся только в этом браузере (не отправляются на сервер) и остаются после перезагрузки страницы. Чтобы трек появился в игре, загрузите его на сайте HAMAZING.</div>
+      <div class="upload-hint muted">«Загрузить музыку в игру» откроет сайт HAMAZING — раздел «Аудиозаписи» → «＋ Добавить музыку». Загруженный там трек появится в игре в течение 3 минут. Кнопка «Добавить mp3 для прослушивания здесь» — локальный плеер: файл остаётся в этом браузере и в игру не попадает.</div>
     </section>
   </div>
 
